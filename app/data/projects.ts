@@ -18,6 +18,8 @@ export type Project = {
 	pitch: string;
 	status: ProjectStatus;
 	gradient: ProjectGradient;
+	/** Square app icon under public/, drawn with rounded corners. */
+	icon?: string;
 	/** Outside URL for the project itself. */
 	url: string;
 };
@@ -32,6 +34,7 @@ const projectData = [
 		pitch: 'Your entire listening history from Spotify, Apple Music and Last.fm, in one beautiful app.',
 		status: 'live',
 		gradient: 'sunset',
+		icon: '/images/projects/onrepeatstats.svg',
 		url: 'https://onrepeatstats.com',
 	},
 ] as const satisfies readonly Project[];
