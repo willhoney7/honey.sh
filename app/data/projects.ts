@@ -30,7 +30,7 @@ export type Project = {
 const projectData = [
 	{
 		id: 'onrepeatstats',
-		name: 'onrepeatstats.com',
+		name: 'OnRepeatStats.com',
 		pitch: 'Your entire listening history from Spotify, Apple Music and Last.fm, in one beautiful app.',
 		status: 'live',
 		gradient: 'sunset',
