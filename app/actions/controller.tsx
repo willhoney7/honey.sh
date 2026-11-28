@@ -32,7 +32,10 @@ export default createController(routes, {
 			let { tag } = context.params;
 			if (!isPostTag(tag)) return new Response('Not Found', { status: 404 });
 
-			return context.render(<BlogPage {...getPostsPage(1, tag)!} />);
+			let postsPage = getPostsPage(1, tag);
+			if (!postsPage) return new Response('Not Found', { status: 404 });
+
+			return context.render(<BlogPage {...postsPage} />);
 		},
 		blogTagPage(context) {
 			let { page, tag } = context.params;

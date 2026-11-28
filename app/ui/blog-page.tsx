@@ -1,6 +1,6 @@
 import type { Handle } from 'remix/ui';
 
-import { postTags, type PostsPage, type PostTag } from '../data/posts.ts';
+import type { PostsPage, PostTag } from '../data/posts.ts';
 import { routes } from '../routes.ts';
 import { Document } from './document.tsx';
 import { PostList } from './post-list.tsx';
@@ -8,7 +8,7 @@ import { SiteLayout } from './site-layout.tsx';
 
 export function BlogPage(handle: Handle<PostsPage>) {
 	return () => {
-		let { currentPage, posts, selectedTag, totalPages } = handle.props;
+		let { currentPage, posts, selectedTag, tags, totalPages } = handle.props;
 		let title = selectedTag ? `${selectedTag} posts` : 'Blog';
 		if (currentPage > 1) title += ` – Page ${currentPage}`;
 		let path = getBlogPageHref(currentPage, selectedTag);
@@ -20,7 +20,7 @@ export function BlogPage(handle: Handle<PostsPage>) {
 						<h1 className="mt-2 mb-5 font-display text-4xl font-semibold tracking-tight">
 							Blog
 						</h1>
-						<TagFilters selectedTag={selectedTag} />
+						<TagFilters selectedTag={selectedTag} tags={tags} />
 						<div className="min-h-[500px]">
 							<PostList posts={posts} />
 						</div>
@@ -38,14 +38,14 @@ export function BlogPage(handle: Handle<PostsPage>) {
 	};
 }
 
-function TagFilters(handle: Handle<{ selectedTag?: PostTag }>) {
+function TagFilters(handle: Handle<{ selectedTag?: PostTag; tags: PostTag[] }>) {
 	return () => {
-		let { selectedTag } = handle.props;
+		let { selectedTag, tags } = handle.props;
 
 		return (
 			<nav aria-label="Filter blog posts by tag" className="mb-8 flex flex-wrap gap-2">
 				<TagFilter active={!selectedTag} href={routes.blog.href()} label="All" />
-				{postTags.map((tag) => (
+				{tags.map((tag) => (
 					<TagFilter
 						active={selectedTag === tag}
 						href={routes.blogTag.href({ tag })}

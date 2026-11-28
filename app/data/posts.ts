@@ -1,4 +1,4 @@
-import type { PostTag } from './post-tags.ts';
+import { postTags, type PostTag } from './post-tags.ts';
 import { posts } from './posts.generated.ts';
 import type { Project, ProjectId } from './projects.ts';
 
@@ -20,6 +20,8 @@ export type PostsPage = {
 	currentPage: number;
 	posts: PostSummary[];
 	selectedTag?: PostTag;
+	/** Tags at least one post has, for the filters. */
+	tags: PostTag[];
 	totalPages: number;
 };
 
@@ -53,7 +55,16 @@ export function getPostsForProject(
 	return allPosts.filter((post) => post.project === project.id);
 }
 
+/** The tags at least one post has, in postTags order. */
+export function getUsedTags(allPosts: PostSummary[] = getSortedPostsData()): PostTag[] {
+	return postTags.filter((tag) => allPosts.some((post) => post.tags.includes(tag)));
+}
+
+/** A page of the blog, or undefined for a page out of range or a tag no post has. */
 export function getPostsPage(page: number, selectedTag?: PostTag): PostsPage | undefined {
+	let tags = getUsedTags();
+	if (selectedTag && !tags.includes(selectedTag)) return undefined;
+
 	let allPosts = getSortedPostsData().filter(
 		(post) => !selectedTag || post.tags.includes(selectedTag)
 	);
@@ -65,6 +76,7 @@ export function getPostsPage(page: number, selectedTag?: PostTag): PostsPage | u
 		currentPage: page,
 		posts: allPosts.slice(start, start + postsPerPage),
 		selectedTag,
+		tags,
 		totalPages,
 	};
 }

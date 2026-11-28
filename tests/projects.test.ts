@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { getPostsForProject, type PostSummary } from '../app/data/posts.ts';
+import { getPostsForProject, getUsedTags, type PostSummary } from '../app/data/posts.ts';
 import { projects, projectStatuses } from '../app/data/projects.ts';
 
 test('project ids are unique and statuses are valid', () => {
@@ -38,4 +38,13 @@ test('getPostsForProject lists only posts linked to that project, newest first',
 		getPostsForProject(project, posts).map((post) => post.id),
 		['newer', 'older']
 	);
+});
+
+test('blog tag filters only offer tags that a post has', () => {
+	let posts = [
+		{ id: 'a', date: '2026-11-02', tags: ['dev'], title: 'A' },
+		{ id: 'b', date: '2026-11-01', tags: ['life', 'dev'], title: 'B' },
+	] satisfies PostSummary[];
+
+	assert.deepEqual(getUsedTags(posts), ['dev', 'life']);
 });
