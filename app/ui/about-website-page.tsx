@@ -8,19 +8,30 @@ export function AboutWebsitePage() {
 			<SiteLayout>
 				<section className="prose prose-lg max-w-none">
 					<p>
-						This is the <strong>fourth</strong> iteration of my personal website.
+						This is the <strong>fifth</strong> iteration of my personal website.
 					</p>
 					<ul>
 						<li>
-							The first version (~2010) was built on Wordpress with a theme by{' '}
-							<a
-								href="https://www.elegantthemes.com/"
-								target="_blank"
-								rel="noreferrer noopener"
-							>
-								Elegant Themes
+							This fifth version, shipped in 2026, was built with{' '}
+							<a href="https://remix.run/" rel="noreferrer noopener">
+								Remix (3)
 							</a>
 							.
+						</li>
+						<li>
+							The fourth version, shipped in 2020, was built with{' '}
+							<a href="https://nextjs.org/" rel="noreferrer noopener">
+								Next.js
+							</a>{' '}
+							with a lightly modified starter template 😱.
+						</li>
+						<li>
+							For the third version (2018), I made a basic site with{' '}
+							<a href="https://www.gatsbyjs.org/" rel="noreferrer noopener">
+								Gatsby
+							</a>{' '}
+							but found it too much work to get simple things done and never really
+							did anything with it.
 						</li>
 						<li>
 							The second iteration (2012) was written with{' '}
@@ -35,25 +46,14 @@ export function AboutWebsitePage() {
 							followed through.
 						</li>
 						<li>
-							For the third version (2018), I made a basic site with{' '}
-							<a href="https://www.gatsbyjs.org/" rel="noreferrer noopener">
-								Gatsby
-							</a>{' '}
-							but found it too much work to get simple things done and never really
-							did anything with it.
-						</li>
-						<li>
-							The fourth version, shipped in 2020, was built with{' '}
-							<a href="https://nextjs.org/" rel="noreferrer noopener">
-								Next.js
-							</a>{' '}
-							with a lightly modified starter template 😱.
-						</li>
-						<li>
-							This fifth version, shipped in 2026, was built with{' '}
-							<a href="https://remix.run/" rel="noreferrer noopener">
-								Remix (3)
-							</a>{' '}
+							The first version (~2010) was built on Wordpress with a theme by{' '}
+							<a
+								href="https://www.elegantthemes.com/"
+								target="_blank"
+								rel="noreferrer noopener"
+							>
+								Elegant Themes
+							</a>
 							.
 						</li>
 					</ul>

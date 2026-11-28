@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- The OnRepeat repeat mark (apps/onrepeat-ios/Branding/app-icon-tinted.svg) in a ring, matching the iconmonstr social icons. -->
+  <circle cx="32" cy="32" r="29.25" stroke="#000" stroke-width="5.5"/>
+  <g transform="translate(10 10) scale(0.44)">
+    <g stroke="#000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 41a32 32 0 0 1 57-9M64 32h14V18"/>
+      <path d="M81 59a32 32 0 0 1-57 9M36 68H22v14"/>
+    </g>
+    <path fill="#000" fill-rule="evenodd" d="M37 50a13 13 0 1 0 26 0a13 13 0 1 0-26 0ZM46 50a4 4 0 1 0 8 0a4 4 0 1 0-8 0Z"/>
+  </g>
+</svg>

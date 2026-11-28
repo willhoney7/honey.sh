@@ -16,11 +16,11 @@
 	--surface: rgb(255 255 255 / 0.62);
 	--surface-strong: rgb(255 255 255 / 0.9);
 	--nav: rgb(244 239 233 / 0.72);
-	--wash: radial-gradient(42% 55% at 6% 42%, rgb(74 70 196 / 0.2), transparent 72%),
-		radial-gradient(34% 46% at 30% 74%, rgb(122 52 150 / 0.16), transparent 72%),
-		radial-gradient(34% 42% at 46% 28%, rgb(150 52 120 / 0.14), transparent 72%),
-		radial-gradient(40% 52% at 72% 26%, rgb(214 92 58 / 0.24), transparent 72%),
-		radial-gradient(36% 46% at 90% 70%, rgb(170 48 84 / 0.16), transparent 72%);
+	--wash: radial-gradient(42% 55% at 6% 42%, rgb(74 70 196 / 0.17), transparent 72%),
+		radial-gradient(34% 46% at 30% 74%, rgb(122 52 150 / 0.14), transparent 72%),
+		radial-gradient(34% 42% at 46% 28%, rgb(150 52 120 / 0.11), transparent 72%),
+		radial-gradient(40% 52% at 72% 26%, rgb(214 92 58 / 0.15), transparent 72%),
+		radial-gradient(36% 46% at 90% 70%, rgb(170 48 84 / 0.14), transparent 72%);
 
 	color-scheme: light;
 }
@@ -38,7 +38,7 @@
 		--wash: radial-gradient(42% 55% at 6% 42%, rgb(74 70 196 / 0.75), transparent 72%),
 			radial-gradient(34% 46% at 30% 74%, rgb(122 52 150 / 0.7), transparent 72%),
 			radial-gradient(34% 42% at 46% 28%, rgb(150 52 120 / 0.55), transparent 72%),
-			radial-gradient(40% 52% at 72% 26%, rgb(214 92 58 / 0.7), transparent 72%),
+			radial-gradient(40% 52% at 72% 26%, rgb(214 92 58 / 0.48), transparent 72%),
 			radial-gradient(36% 46% at 90% 70%, rgb(170 48 84 / 0.7), transparent 72%),
 			radial-gradient(30% 40% at 60% 80%, rgb(196 70 70 / 0.45), transparent 72%),
 			linear-gradient(170deg, #1c1846, #231538 55%, #2a1430);

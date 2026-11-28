@@ -17,22 +17,25 @@ export function HomePage(
 		return (
 			<Document path={routes.home.href()} title={siteTitle}>
 				<SiteLayout home section="home">
-					<section className="prose prose-lg mx-auto max-w-[34rem] text-center text-balance">
+					<section className="prose prose-lg mx-auto max-w-[34rem] text-center text-pretty">
 						<p className="mt-0">
-							Hi! 👋 I sit at the intersection of engineering, product, and design,
-							with a focus on excellent user experiences and pragmatism.
+							Hi! 👋 I work where engineering, product, and design meet, and I'm
+							happiest shipping things people love to use.
 						</p>
 						<p>
-							I'm the CTO at{' '}
+							I've been building software since{' '}
+							<a href={routes.posts.show.href({ id: 'my-webos-journey' })}>
+								the webOS days
+							</a>
+							, and now I'm the CTO at{' '}
 							<a href="https://ori.io" target="_blank">
 								Operational Results
-							</a>{' '}
-							and live in Kansas City with my wife, three little girls, and a dog
-							named <a href={routes.winston.href()}>Winston</a>. I got my start{' '}
-							<a href={routes.posts.show.href({ id: 'my-webos-journey' })}>
-								making webOS apps
-							</a>{' '}
-							15+ years ago.
+							</a>
+							.
+						</p>
+						<p>
+							I live in Kansas City with my wife, three little girls, and a dog named{' '}
+							<a href={routes.winston.href()}>Winston</a>.
 						</p>
 					</section>
 
@@ -59,37 +62,6 @@ export function HomePage(
 					>
 						<PostList posts={recentPosts} />
 					</HomeSection>
-
-					<HomeSection title="Lately">
-						<div className="grid gap-4 text-[16px] sm:grid-cols-2">
-							<div className="rounded-2xl bg-surface p-4 ring-1 ring-line backdrop-blur-sm">
-								<h3 className="m-0 mb-1 font-display text-lg font-semibold">
-									Favorite tools
-								</h3>
-								<p className="m-0 text-muted">
-									TanStack Start, TypeScript, Rust, Tailwind, and Drizzle.
-								</p>
-							</div>
-							<div className="rounded-2xl bg-surface p-4 ring-1 ring-line backdrop-blur-sm">
-								<h3 className="m-0 mb-1 font-display text-lg font-semibold">
-									Off the clock
-								</h3>
-								<p className="m-0 text-muted">
-									Music (and{' '}
-									<a href="https://stats.fm/user/will7?range=lifetime">
-										obsessively tracking it
-									</a>
-									), pickleball since I got too old for Ultimate, and introducing
-									my kids to Pokémon Fire Red.
-								</p>
-							</div>
-						</div>
-					</HomeSection>
-
-					<p className="mt-14 mb-0 text-center text-sm text-muted">
-						Welcome to the fifth iteration of my{' '}
-						<a href={routes.aboutWebsite.href()}>website</a>.
-					</p>
 				</SiteLayout>
 			</Document>
 		);

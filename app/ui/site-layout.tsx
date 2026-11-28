@@ -36,7 +36,7 @@ export function SiteLayout(
 						)}
 					</header>
 					<main className="min-h-[500px]">{children}</main>
-					<SocialLinks />
+					<SiteFooter />
 				</div>
 			</>
 		);
@@ -112,9 +112,40 @@ function NavigationLink(handle: Handle<{ active: boolean; href: string; label: s
 	};
 }
 
+function SiteFooter() {
+	return () => (
+		<footer className="mt-16 border-t border-line pt-6">
+			<nav
+				aria-label="Site"
+				className="mb-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium"
+			>
+				<a
+					className="text-muted hover:text-ink hover:no-underline"
+					href={routes.blog.href()}
+				>
+					Blog
+				</a>
+				<a
+					className="text-muted hover:text-ink hover:no-underline"
+					href={routes.projects.href()}
+				>
+					Projects
+				</a>
+				<a
+					className="text-muted hover:text-ink hover:no-underline"
+					href={routes.aboutWebsite.href()}
+				>
+					About this site
+				</a>
+			</nav>
+			<SocialLinks />
+		</footer>
+	);
+}
+
 function SocialLinks() {
 	return () => (
-		<footer className="mt-16 flex justify-center gap-x-4 border-t border-line pt-6 [&_a]:opacity-60 [&_a]:transition-opacity [&_a:hover]:opacity-100 [&_img]:size-8 dark:[&_img]:invert">
+		<div className="flex justify-center gap-x-4 [&_a]:opacity-60 [&_a]:transition-opacity [&_a:hover]:opacity-100 [&_img]:size-8 dark:[&_img]:invert">
 			<a href="https://twitter.com/tibfib" target="_blank" rel="noreferrer noopener">
 				<img alt="@Tibfib on Twitter" src="/images/social/iconmonstr-twitter.png" />
 			</a>
@@ -131,6 +162,9 @@ function SocialLinks() {
 			<a href="https://github.com/willhoney7" target="_blank" rel="noreferrer noopener">
 				<img alt="@willhoney7 on Github" src="/images/social/iconmonstr-github.png" />
 			</a>
-		</footer>
+			<a href="https://onrepeatstats.com/u/will" target="_blank" rel="noreferrer noopener">
+				<img alt="Will's listening on OnRepeat" src="/images/social/onrepeatstats.svg" />
+			</a>
+		</div>
 	);
 }
