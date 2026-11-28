@@ -6,6 +6,7 @@ export const routes = route({
 	blogPage: '/blog/page/:page',
 	blogTag: '/blog/tags/:tag',
 	blogTagPage: '/blog/tags/:tag/page/:page',
+	projects: '/projects',
 	aboutWebsite: '/about-website',
 	winston: '/winston',
 	posts: route('/posts', {

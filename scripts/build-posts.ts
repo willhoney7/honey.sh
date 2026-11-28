@@ -6,6 +6,8 @@ import { format, resolveConfig } from 'prettier';
 import { remark } from 'remark';
 import remarkHtml from 'remark-html';
 
+import { isProjectId, projects } from '../app/data/projects.ts';
+
 const rootDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const postsDirectory = path.join(rootDirectory, 'posts');
 const outputPath = path.join(rootDirectory, 'app/data/posts.generated.ts');
@@ -18,10 +20,10 @@ let posts = await Promise.all(
 		let filePath = path.join(postsDirectory, fileName);
 		let source = await fs.readFile(filePath, 'utf8');
 		let { content, data } = matter(source);
-		let { date, tags, title } = readMetadata(data, filePath);
+		let { date, project, tags, title } = readMetadata(data, filePath);
 		let html = String(await remark().use(remarkHtml).process(content));
 
-		return { id, date, tags, title, html };
+		return { id, date, tags, title, project, html };
 	})
 );
 
@@ -33,11 +35,15 @@ let prettierConfig = await resolveConfig(outputPath);
 await fs.writeFile(outputPath, await format(output, { ...prettierConfig, filepath: outputPath }));
 
 function readMetadata(data: Record<string, unknown>, filePath: string) {
-	let { date, tags, title } = data;
+	let { date, project = null, tags, title } = data;
 	if (!date || typeof date !== 'string') throw new Error(`Missing date in ${filePath}`);
 	if (!title || typeof title !== 'string') throw new Error(`Missing title in ${filePath}`);
 	if (!Array.isArray(tags) || tags.some((tag) => tag !== 'dev' && tag !== 'life')) {
 		throw new Error(`Tags in ${filePath} must be an array containing only "dev" or "life"`);
 	}
-	return { date, tags, title };
+	if (project !== null && (typeof project !== 'string' || !isProjectId(project))) {
+		let ids = projects.map((project) => `"${project.id}"`).join(', ');
+		throw new Error(`Project in ${filePath} must be one of ${ids} (from app/data/projects.ts)`);
+	}
+	return { date, project, tags, title };
 }

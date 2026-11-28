@@ -1,10 +1,12 @@
 import { posts } from './posts.generated.ts';
+import type { Project, ProjectId } from './projects.ts';
 
 export type PostSummary = {
 	id: string;
 	date: string;
 	tags: readonly PostTag[];
 	title: string;
+	project?: ProjectId;
 };
 
 export const postTags = ['dev', 'life'] as const;
@@ -26,7 +28,13 @@ export const postsPerPage = 5;
 
 export function getSortedPostsData() {
 	return posts
-		.map(({ id, date, tags, title }) => ({ id, date, tags: [...tags], title }))
+		.map(({ id, date, project, tags, title }) => ({
+			id,
+			date,
+			tags: [...tags],
+			title,
+			project: project ?? undefined,
+		}))
 		.sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
@@ -34,7 +42,20 @@ export function getPostData(id: string): PostData | undefined {
 	let post = posts.find((post) => post.id === id);
 	if (!post) return undefined;
 
-	return post;
+	let { project, ...rest } = post;
+	return { ...rest, project: project ?? undefined };
+}
+
+/**
+ * Posts for a project card, newest first: posts whose frontmatter has `project: <id>`, plus any
+ * `relatedPostIds` that match a published post. Unknown ids are skipped so a project can name a
+ * post before it's published.
+ */
+export function getPostsForProject(project: Project): PostSummary[] {
+	let relatedIds = new Set<string>(project.relatedPostIds ?? []);
+	return getSortedPostsData().filter(
+		(post) => post.project === project.id || relatedIds.has(post.id)
+	);
 }
 
 export function getPostsPage(page: number, selectedTag?: PostTag): PostsPage | undefined {

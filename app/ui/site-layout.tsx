@@ -2,7 +2,7 @@ import type { Handle, RemixNode } from 'remix/ui';
 
 import { routes } from '../routes.ts';
 
-type SiteSection = 'blog' | 'home';
+type SiteSection = 'blog' | 'home' | 'projects';
 
 export function SiteLayout(
 	handle: Handle<{ children?: RemixNode; home?: boolean; section?: SiteSection }>
@@ -70,6 +70,11 @@ function PrimaryNavigation(handle: Handle<{ section?: SiteSection }>) {
 						active={section === 'blog'}
 						href={routes.blog.href()}
 						label="Blog"
+					/>
+					<NavigationLink
+						active={section === 'projects'}
+						href={routes.projects.href()}
+						label="Projects"
 					/>
 				</div>
 			</nav>
