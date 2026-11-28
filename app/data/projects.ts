@@ -14,31 +14,25 @@ export type Project = {
 	/** Stable id. Used as the `project:` value in post frontmatter and as the card's anchor. */
 	id: string;
 	name: string;
-	/** One line. Shown on the card. */
+	/** One line, shown on the card. */
 	pitch: string;
 	status: ProjectStatus;
 	gradient: ProjectGradient;
 	/** Outside URL for the project itself. */
 	url: string;
-	/**
-	 * Extra post ids to list on the card. Posts with `project: <id>` in their frontmatter are
-	 * listed automatically, so this is only for posts that mention the project in passing. Ids
-	 * that don't match a published post are skipped.
-	 */
-	relatedPostIds?: readonly string[];
 };
+
+// Posts link to a project with `project: <id>` in their frontmatter. The card lists them, and the
+// post links back to the card.
 
 const projectData = [
 	{
 		id: 'onrepeatstats',
 		name: 'onrepeatstats.com',
-		// TODO(Will): replace with the real one-line pitch.
-		pitch: 'TODO: one-line pitch for onrepeatstats.com',
-		// TODO(Will): confirm status (live, beta or retired).
-		status: 'beta',
+		pitch: 'Your entire listening history from Spotify, Apple Music and Last.fm, in one beautiful app.',
+		status: 'live',
 		gradient: 'sunset',
 		url: 'https://onrepeatstats.com',
-		relatedPostIds: ['why-im-building-onrepeatstats'],
 	},
 ] as const satisfies readonly Project[];
 

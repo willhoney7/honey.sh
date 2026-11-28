@@ -161,3 +161,34 @@
 .prose :where(a:hover):not(:where([class~='not-prose'] *)) {
 	text-decoration-color: currentColor;
 }
+
+/* Horizontal, scroll-snapping image strip for posts: <div class="carousel not-prose">…imgs…</div> */
+.carousel {
+	display: flex;
+	gap: 0.75rem;
+	margin-block: 1.75rem;
+	padding-bottom: 0.75rem;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scroll-padding-inline: 0;
+	-webkit-overflow-scrolling: touch;
+}
+
+.carousel > img {
+	flex: 0 0 auto;
+	width: min(15rem, 62vw);
+	height: auto;
+	margin: 0;
+	border-radius: 0.75rem;
+	box-shadow: 0 0 0 1px var(--line);
+	scroll-snap-align: start;
+}
+
+.post-video {
+	display: block;
+	width: min(18rem, 100%);
+	margin: 1.75rem auto;
+	border-radius: 0.75rem;
+	box-shadow: 0 0 0 1px var(--line);
+}

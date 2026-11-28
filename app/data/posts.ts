@@ -1,5 +1,8 @@
+import type { PostTag } from './post-tags.ts';
 import { posts } from './posts.generated.ts';
 import type { Project, ProjectId } from './projects.ts';
+
+export { isPostTag, postTags, type PostTag } from './post-tags.ts';
 
 export type PostSummary = {
 	id: string;
@@ -8,10 +11,6 @@ export type PostSummary = {
 	title: string;
 	project?: ProjectId;
 };
-
-export const postTags = ['dev', 'life'] as const;
-
-export type PostTag = (typeof postTags)[number];
 
 export type PostData = PostSummary & {
 	html: string;
@@ -26,7 +25,7 @@ export type PostsPage = {
 
 export const postsPerPage = 5;
 
-export function getSortedPostsData() {
+export function getSortedPostsData(): PostSummary[] {
 	return posts
 		.map(({ id, date, project, tags, title }) => ({
 			id,
@@ -46,16 +45,12 @@ export function getPostData(id: string): PostData | undefined {
 	return { ...rest, project: project ?? undefined };
 }
 
-/**
- * Posts for a project card, newest first: posts whose frontmatter has `project: <id>`, plus any
- * `relatedPostIds` that match a published post. Unknown ids are skipped so a project can name a
- * post before it's published.
- */
-export function getPostsForProject(project: Project): PostSummary[] {
-	let relatedIds = new Set<string>(project.relatedPostIds ?? []);
-	return getSortedPostsData().filter(
-		(post) => post.project === project.id || relatedIds.has(post.id)
-	);
+/** Posts for a project card, newest first: posts whose frontmatter has `project: <id>`. */
+export function getPostsForProject(
+	project: Project,
+	allPosts: PostSummary[] = getSortedPostsData()
+): PostSummary[] {
+	return allPosts.filter((post) => post.project === project.id);
 }
 
 export function getPostsPage(page: number, selectedTag?: PostTag): PostsPage | undefined {
@@ -72,8 +67,4 @@ export function getPostsPage(page: number, selectedTag?: PostTag): PostsPage | u
 		selectedTag,
 		totalPages,
 	};
-}
-
-export function isPostTag(value: string): value is PostTag {
-	return postTags.some((tag) => tag === value);
 }
