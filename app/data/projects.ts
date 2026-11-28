@@ -24,7 +24,7 @@ export type Project = {
 	relatedPostIds?: readonly string[];
 };
 
-export const projects = [
+const projectData = [
 	{
 		id: 'onrepeatstats',
 		name: 'onrepeatstats.com',
@@ -37,7 +37,9 @@ export const projects = [
 	},
 ] as const satisfies readonly Project[];
 
-export type ProjectId = (typeof projects)[number]['id'];
+export type ProjectId = (typeof projectData)[number]['id'];
+
+export const projects: readonly Project[] = projectData;
 
 export function isProjectId(value: string): value is ProjectId {
 	return projects.some((project) => project.id === value);

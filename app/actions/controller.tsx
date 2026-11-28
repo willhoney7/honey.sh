@@ -12,7 +12,12 @@ import { WinstonPage } from '../ui/winston-page.tsx';
 export default createController(routes, {
 	actions: {
 		home(context) {
-			return context.render(<HomePage allPostsData={getSortedPostsData()} />);
+			return context.render(
+				<HomePage
+					featuredProjects={projects.filter((project) => project.status !== 'retired')}
+					recentPosts={getSortedPostsData().slice(0, 3)}
+				/>
+			);
 		},
 		blog(context) {
 			return context.render(<BlogPage {...getPostsPage(1)!} />);
