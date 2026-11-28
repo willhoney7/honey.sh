@@ -17,7 +17,9 @@ export function BlogPage(handle: Handle<PostsPage>) {
 			<Document path={path} title={title}>
 				<SiteLayout section="blog">
 					<section>
-						<h1 className="my-4 text-[2rem] leading-[1.3] font-extrabold">Blog</h1>
+						<h1 className="mt-2 mb-5 font-display text-4xl font-semibold tracking-tight">
+							Blog
+						</h1>
 						<TagFilters selectedTag={selectedTag} />
 						<div className="min-h-[500px]">
 							<PostList posts={posts} />
@@ -60,13 +62,13 @@ function TagFilter(handle: Handle<{ active: boolean; href: string; label: string
 	return () => {
 		let { active, href, label } = handle.props;
 		let stateClassNames = active
-			? 'bg-neutral-800 text-white! ring-neutral-800 dark:bg-sky-200 dark:text-sky-950! dark:ring-sky-200'
-			: 'bg-white text-neutral-700! ring-neutral-300 hover:bg-neutral-50 dark:bg-sky-900 dark:text-sky-100! dark:ring-sky-700 dark:hover:bg-sky-800';
+			? 'bg-ink text-page ring-ink'
+			: 'bg-surface text-ink ring-line hover:bg-surface-strong';
 
 		return (
 			<a
 				aria-current={active ? 'page' : undefined}
-				className={`inline-flex items-center rounded-full px-3 py-1.5 text-sm font-semibold ring-1 ring-inset transition-colors ${stateClassNames}`}
+				className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-sm font-semibold ring-1 ring-inset backdrop-blur-sm transition-colors hover:no-underline ${stateClassNames}`}
 				href={href}
 			>
 				{label}
@@ -86,7 +88,7 @@ function Pagination(
 		return (
 			<nav
 				aria-label="Blog pagination"
-				className="mt-10 flex items-center justify-between border-t border-neutral-200 pt-6 text-sm dark:border-sky-800"
+				className="mt-10 flex items-center justify-between border-t border-line pt-6 text-sm"
 			>
 				<PaginationLink
 					direction="previous"
@@ -94,7 +96,7 @@ function Pagination(
 					selectedTag={selectedTag}
 					totalPages={totalPages}
 				/>
-				<span className="text-neutral-500 dark:text-sky-200/70">
+				<span className="text-muted">
 					Page {currentPage} of {totalPages}
 				</span>
 				<PaginationLink
@@ -124,10 +126,7 @@ function PaginationLink(
 
 		if (disabled) {
 			return (
-				<span
-					aria-disabled="true"
-					className={`w-24 text-neutral-300 dark:text-sky-800 ${alignment}`}
-				>
+				<span aria-disabled="true" className={`w-24 text-muted opacity-40 ${alignment}`}>
 					{label}
 				</span>
 			);

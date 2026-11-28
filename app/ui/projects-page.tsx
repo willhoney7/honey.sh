@@ -21,8 +21,10 @@ export function ProjectsPage(handle: Handle<{ projects: ProjectWithPosts[] }>) {
 			>
 				<SiteLayout section="projects">
 					<section>
-						<h1 className="my-4 text-[2rem] leading-[1.3] font-extrabold">Projects</h1>
-						<p className="mb-8 text-neutral-600 dark:text-sky-100/80">
+						<h1 className="mt-2 mb-3 font-display text-4xl font-semibold tracking-tight">
+							Projects
+						</h1>
+						<p className="mb-8 text-muted">
 							Things I'm building on the side, or have built.
 						</p>
 						<div className="flex flex-col gap-5">

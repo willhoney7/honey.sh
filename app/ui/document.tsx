@@ -79,7 +79,7 @@ export function Document(handle: Handle<DocumentProps>) {
 					))}
 					{head}
 				</head>
-				<body className="min-h-screen bg-white dark:bg-sky-950">
+				<body className="min-h-screen">
 					{children}
 					<HMR />
 					<script type="module" src={clientAssets.entry}></script>

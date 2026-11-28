@@ -23,30 +23,29 @@ export function PostPage(handle: Handle<{ postData: PostData }>) {
 				<SiteLayout section="blog">
 					<article>
 						<div className="mb-6">
-							<a href={routes.blog.href()}>← Back to blog</a>
+							<a className="text-sm font-medium" href={routes.blog.href()}>
+								← Back to blog
+							</a>
 						</div>
-						<h1 className="my-4 text-[2rem] leading-[1.3] font-extrabold">
+						<h1 className="my-4 font-display text-4xl leading-[1.15] font-semibold tracking-tight sm:text-[2.6rem]">
 							{postData.title}
 						</h1>
-						<div className="flex flex-wrap items-center gap-2 text-sm text-neutral-500 dark:text-sky-200/70">
+						<div className="flex flex-wrap items-center gap-2 text-sm text-muted">
 							<Date dateString={postData.date} />
-							<span aria-hidden="true" className="text-neutral-300 dark:text-sky-700">
+							<span aria-hidden="true" className="opacity-50">
 								·
 							</span>
 							<PostTags tags={postData.tags} />
 						</div>
 						{project ? (
-							<p className="mt-3 mb-0 text-sm text-neutral-600 dark:text-sky-100/80">
+							<p className="mt-3 mb-0 text-sm text-muted">
 								Part of{' '}
 								<a href={`${routes.projects.href()}#${project.id}`}>
 									{project.name}
 								</a>
 							</p>
 						) : null}
-						<div
-							className="prose prose-neutral mt-8 max-w-none prose-a:text-red-800 dark:prose-invert dark:prose-a:text-sky-300"
-							innerHTML={postData.html}
-						/>
+						<div className="prose mt-8 max-w-none" innerHTML={postData.html} />
 					</article>
 				</SiteLayout>
 			</Document>

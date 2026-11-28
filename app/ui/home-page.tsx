@@ -5,7 +5,7 @@ import type { Project } from '../data/projects.ts';
 import { routes } from '../routes.ts';
 import { Document, siteTitle } from './document.tsx';
 import { PostList } from './post-list.tsx';
-import { ProjectCard } from './project-card.tsx';
+import { CompactProjectCard } from './project-card.tsx';
 import { SiteLayout } from './site-layout.tsx';
 
 export function HomePage(
@@ -17,7 +17,7 @@ export function HomePage(
 		return (
 			<Document path={routes.home.href()} title={siteTitle}>
 				<SiteLayout home section="home">
-					<section className="prose prose-lg prose-neutral max-w-none text-center prose-a:text-red-800 dark:prose-invert dark:prose-a:text-sky-300">
+					<section className="prose prose-lg mx-auto max-w-[34rem] text-center text-balance">
 						<p className="mt-0">
 							Hi! 👋 I sit at the intersection of engineering, product, and design,
 							with a focus on excellent user experiences and pragmatism.
@@ -46,12 +46,7 @@ export function HomePage(
 								className={`grid gap-4 ${featuredProjects.length > 1 ? 'sm:grid-cols-2' : ''}`}
 							>
 								{featuredProjects.map((project) => (
-									<ProjectCard
-										compact
-										key={project.id}
-										posts={[]}
-										project={project}
-									/>
+									<CompactProjectCard key={project.id} project={project} />
 								))}
 							</div>
 						</HomeSection>
@@ -66,16 +61,20 @@ export function HomePage(
 					</HomeSection>
 
 					<HomeSection title="Lately">
-						<div className="grid gap-x-8 gap-y-4 text-[16px] sm:grid-cols-2">
-							<div>
-								<h3 className="m-0 mb-1 font-semibold">Favorite tools</h3>
-								<p className="m-0 text-neutral-600 dark:text-sky-100/80">
+						<div className="grid gap-4 text-[16px] sm:grid-cols-2">
+							<div className="rounded-2xl bg-surface p-4 ring-1 ring-line backdrop-blur-sm">
+								<h3 className="m-0 mb-1 font-display text-lg font-semibold">
+									Favorite tools
+								</h3>
+								<p className="m-0 text-muted">
 									TanStack Start, TypeScript, Rust, Tailwind, and Drizzle.
 								</p>
 							</div>
-							<div>
-								<h3 className="m-0 mb-1 font-semibold">Off the clock</h3>
-								<p className="m-0 text-neutral-600 dark:text-sky-100/80">
+							<div className="rounded-2xl bg-surface p-4 ring-1 ring-line backdrop-blur-sm">
+								<h3 className="m-0 mb-1 font-display text-lg font-semibold">
+									Off the clock
+								</h3>
+								<p className="m-0 text-muted">
 									Music (and{' '}
 									<a href="https://stats.fm/user/will7?range=lifetime">
 										obsessively tracking it
@@ -87,7 +86,7 @@ export function HomePage(
 						</div>
 					</HomeSection>
 
-					<p className="mt-12 mb-0 text-center text-sm text-neutral-500 dark:text-sky-200/70">
+					<p className="mt-14 mb-0 text-center text-sm text-muted">
 						Welcome to the fifth iteration of my{' '}
 						<a href={routes.aboutWebsite.href()}>website</a>.
 					</p>
@@ -104,9 +103,9 @@ function HomeSection(
 		let { children, href, linkLabel, title } = handle.props;
 
 		return (
-			<section className="mt-12">
-				<div className="mb-4 flex items-baseline justify-between gap-4 border-b border-neutral-200 pb-2 dark:border-sky-800">
-					<h2 className="m-0 text-sm font-semibold tracking-wider text-neutral-500 uppercase dark:text-sky-200/70">
+			<section className="mt-14">
+				<div className="mb-5 flex items-baseline justify-between gap-4 border-b border-line pb-2">
+					<h2 className="m-0 text-xs font-semibold tracking-[0.14em] text-muted uppercase">
 						{title}
 					</h2>
 					{href && linkLabel ? (

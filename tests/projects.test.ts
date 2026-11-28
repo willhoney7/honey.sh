@@ -20,6 +20,7 @@ test('getPostsForProject skips related post ids that are not published yet', () 
 		name: 'Test',
 		pitch: 'Test',
 		status: 'live',
+		gradient: 'sunset',
 		url: 'https://example.com',
 		relatedPostIds: ['not-a-real-post', publishedPost.id],
 	};

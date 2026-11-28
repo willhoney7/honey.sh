@@ -7,6 +7,9 @@ export const projectStatuses = ['live', 'beta', 'retired'] as const;
 
 export type ProjectStatus = (typeof projectStatuses)[number];
 
+/** The onrepeatstats share backgrounds, reused as each project card's colour. */
+export type ProjectGradient = 'ember' | 'lagoon' | 'ocean' | 'sunset';
+
 export type Project = {
 	/** Stable id. Used as the `project:` value in post frontmatter and as the card's anchor. */
 	id: string;
@@ -14,6 +17,7 @@ export type Project = {
 	/** One line. Shown on the card. */
 	pitch: string;
 	status: ProjectStatus;
+	gradient: ProjectGradient;
 	/** Outside URL for the project itself. */
 	url: string;
 	/**
@@ -32,6 +36,7 @@ const projectData = [
 		pitch: 'TODO: one-line pitch for onrepeatstats.com',
 		// TODO(Will): confirm status (live, beta or retired).
 		status: 'beta',
+		gradient: 'sunset',
 		url: 'https://onrepeatstats.com',
 		relatedPostIds: ['why-im-building-onrepeatstats'],
 	},

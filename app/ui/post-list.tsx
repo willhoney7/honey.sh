@@ -12,13 +12,16 @@ export function PostList(handle: Handle<{ posts: PostSummary[] }>) {
 		return (
 			<ul className="m-0 list-none p-0">
 				{posts.map(({ id, date, tags, title }) => (
-					<li className="mb-6" key={id}>
-						<a className="text-xl font-semibold" href={routes.posts.show.href({ id })}>
+					<li className="mb-7" key={id}>
+						<a
+							className="font-display text-[1.35rem] leading-snug font-semibold tracking-tight text-ink decoration-accent/50 hover:text-accent"
+							href={routes.posts.show.href({ id })}
+						>
 							{title}
 						</a>
-						<div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-neutral-500 dark:text-sky-200/70">
+						<div className="mt-1.5 flex flex-wrap items-center gap-2 text-sm text-muted">
 							<Date dateString={date} />
-							<span aria-hidden="true" className="text-neutral-300 dark:text-sky-700">
+							<span aria-hidden="true" className="opacity-50">
 								·
 							</span>
 							<PostTags tags={tags} />

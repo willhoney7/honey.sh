@@ -13,33 +13,25 @@ export function SiteLayout(
 		return (
 			<>
 				<PrimaryNavigation section={section} />
-				<div className="mx-auto mt-10 mb-24 max-w-[38rem] px-4 text-[17px] leading-6 text-neutral-800 dark:text-sky-50 [&_a]:text-red-800 dark:[&_a]:text-sky-300 [&_a]:no-underline [&_a:hover]:underline">
+				<div className="mx-auto mt-10 mb-20 max-w-[38rem] px-4 text-[17px] leading-7">
 					<header className="flex flex-col items-center">
 						{home ? (
 							<>
-								<img
-									src="/images/me_2024_alt.jpg"
-									className="size-32 rounded-full object-cover"
-									alt="Will Honey with wife in 2024"
-								/>
-								<h1 className="my-4 text-[2.6rem] leading-[1.2] font-extrabold">
+								<Avatar size="large" />
+								<h1 className="mt-5 mb-4 font-display text-5xl leading-none font-semibold tracking-tight sm:text-6xl">
 									Will Honey
 								</h1>
 							</>
 						) : (
 							<>
-								<a href="/">
-									<img
-										src="/images/me_2024_alt.jpg"
-										className="size-24 rounded-full object-cover"
-										alt="Will Honey with wife in 2024"
-									/>
+								<a aria-label="Home" href="/">
+									<Avatar size="small" />
 								</a>
-								<h2 className="my-4 text-2xl leading-snug font-bold">
-									<a href="/" className="text-inherit!">
+								<p className="mt-3 mb-6 font-display text-2xl font-semibold tracking-tight">
+									<a className="text-ink hover:no-underline" href="/">
 										Will Honey
 									</a>
-								</h2>
+								</p>
 							</>
 						)}
 					</header>
@@ -51,6 +43,24 @@ export function SiteLayout(
 	};
 }
 
+function Avatar(handle: Handle<{ size: 'large' | 'small' }>) {
+	return () => {
+		let large = handle.props.size === 'large';
+
+		return (
+			<span
+				className={`block rounded-full ring-sunset shadow-lg shadow-[rgb(150_52_120/0.2)] ${large ? 'p-1' : 'p-[3px]'}`}
+			>
+				<img
+					alt="Will Honey with wife in 2024"
+					className={`block rounded-full border-2 border-page object-cover ${large ? 'size-32' : 'size-20'}`}
+					src="/images/me_2024_alt.jpg"
+				/>
+			</span>
+		);
+	};
+}
+
 function PrimaryNavigation(handle: Handle<{ section?: SiteSection }>) {
 	return () => {
 		let { section } = handle.props;
@@ -58,9 +68,9 @@ function PrimaryNavigation(handle: Handle<{ section?: SiteSection }>) {
 		return (
 			<nav
 				aria-label="Primary navigation"
-				className="sticky top-0 z-50 bg-sky-950 text-sm shadow-sm dark:bg-sky-900"
+				className="sticky top-0 z-50 border-b border-line bg-nav text-sm backdrop-blur-md"
 			>
-				<div className="mx-auto flex max-w-[38rem] gap-7 px-4 py-4">
+				<div className="mx-auto flex max-w-[38rem] gap-7 px-4 py-3.5">
 					<NavigationLink
 						active={section === 'home'}
 						href={routes.home.href()}
@@ -89,10 +99,10 @@ function NavigationLink(handle: Handle<{ active: boolean; href: string; label: s
 		return (
 			<a
 				aria-current={active ? 'page' : undefined}
-				className={`font-medium text-normal ${
+				className={`font-medium underline-offset-[6px] ${
 					active
-						? 'text-sky-100 underline decoration-2 underline-offset-4'
-						: 'text-sky-100/70 hover:text-sky-100'
+						? 'text-ink underline decoration-accent decoration-2'
+						: 'text-muted hover:text-ink hover:no-underline'
 				}`}
 				href={href}
 			>
@@ -104,7 +114,7 @@ function NavigationLink(handle: Handle<{ active: boolean; href: string; label: s
 
 function SocialLinks() {
 	return () => (
-		<footer className="mt-12 flex gap-x-3 border-t border-neutral-200 pt-4 opacity-90 dark:border-sky-800 [&_img]:size-9 dark:[&_img]:invert">
+		<footer className="mt-16 flex justify-center gap-x-4 border-t border-line pt-6 [&_a]:opacity-60 [&_a]:transition-opacity [&_a:hover]:opacity-100 [&_img]:size-8 dark:[&_img]:invert">
 			<a href="https://twitter.com/tibfib" target="_blank" rel="noreferrer noopener">
 				<img alt="@Tibfib on Twitter" src="/images/social/iconmonstr-twitter.png" />
 			</a>

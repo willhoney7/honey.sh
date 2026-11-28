@@ -1,2 +1,163 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/fraunces/opsz.css';
 @plugin '@tailwindcss/typography';
+
+/*
+ * Palette: the onrepeatstats.com homepage gradient ("Sunset"). Light mode sits on its soft cream
+ * wash; dark mode on the full gradient. Both fade into a plain page colour further down so long
+ * posts read on a calm background.
+ */
+:root {
+	--page: #f4efe9;
+	--ink: #1f1b2a;
+	--muted: #6e6474;
+	--accent: #8d2f63;
+	--line: rgb(31 27 42 / 0.1);
+	--surface: rgb(255 255 255 / 0.62);
+	--surface-strong: rgb(255 255 255 / 0.9);
+	--nav: rgb(244 239 233 / 0.72);
+	--wash: radial-gradient(42% 55% at 6% 42%, rgb(74 70 196 / 0.2), transparent 72%),
+		radial-gradient(34% 46% at 30% 74%, rgb(122 52 150 / 0.16), transparent 72%),
+		radial-gradient(34% 42% at 46% 28%, rgb(150 52 120 / 0.14), transparent 72%),
+		radial-gradient(40% 52% at 72% 26%, rgb(214 92 58 / 0.24), transparent 72%),
+		radial-gradient(36% 46% at 90% 70%, rgb(170 48 84 / 0.16), transparent 72%);
+
+	color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--page: #1d1636;
+		--ink: #f3eef8;
+		--muted: rgb(243 238 248 / 0.64);
+		--accent: #ffb595;
+		--line: rgb(255 255 255 / 0.12);
+		--surface: rgb(18 14 38 / 0.42);
+		--surface-strong: rgb(18 14 38 / 0.7);
+		--nav: rgb(28 22 56 / 0.6);
+		--wash: radial-gradient(42% 55% at 6% 42%, rgb(74 70 196 / 0.75), transparent 72%),
+			radial-gradient(34% 46% at 30% 74%, rgb(122 52 150 / 0.7), transparent 72%),
+			radial-gradient(34% 42% at 46% 28%, rgb(150 52 120 / 0.55), transparent 72%),
+			radial-gradient(40% 52% at 72% 26%, rgb(214 92 58 / 0.7), transparent 72%),
+			radial-gradient(36% 46% at 90% 70%, rgb(170 48 84 / 0.7), transparent 72%),
+			radial-gradient(30% 40% at 60% 80%, rgb(196 70 70 / 0.45), transparent 72%),
+			linear-gradient(170deg, #1c1846, #231538 55%, #2a1430);
+
+		color-scheme: dark;
+	}
+}
+
+@theme inline {
+	--font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+	--color-page: var(--page);
+	--color-ink: var(--ink);
+	--color-muted: var(--muted);
+	--color-accent: var(--accent);
+	--color-line: var(--line);
+	--color-surface: var(--surface);
+	--color-surface-strong: var(--surface-strong);
+	--color-nav: var(--nav);
+}
+
+@layer base {
+	body {
+		background-color: var(--page);
+		/* The wash covers the top of the page and fades into the page colour. */
+		background-image: linear-gradient(to bottom, transparent 45%, var(--page) 100%), var(--wash);
+		background-repeat: no-repeat;
+		background-size: 100% 1100px;
+		color: var(--ink);
+		-webkit-font-smoothing: antialiased;
+	}
+
+	a {
+		color: var(--accent);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 3px;
+	}
+
+	a:hover {
+		text-decoration-line: underline;
+	}
+
+	::selection {
+		background: rgb(214 92 58 / 0.28);
+	}
+}
+
+/* Each project's card wears one of the onrepeatstats share backgrounds. */
+@utility gradient-sunset {
+	background-image: radial-gradient(42% 55% at 6% 42%, rgb(74 70 196 / 0.75), transparent 72%),
+		radial-gradient(34% 46% at 30% 74%, rgb(122 52 150 / 0.7), transparent 72%),
+		radial-gradient(34% 42% at 46% 28%, rgb(150 52 120 / 0.55), transparent 72%),
+		radial-gradient(40% 52% at 72% 26%, rgb(214 92 58 / 0.78), transparent 72%),
+		radial-gradient(36% 46% at 90% 70%, rgb(170 48 84 / 0.7), transparent 72%),
+		radial-gradient(30% 40% at 60% 80%, rgb(196 70 70 / 0.5), transparent 72%),
+		linear-gradient(170deg, #1c1846, #231538 55%, #2a1430);
+}
+
+@utility gradient-ember {
+	background-image: radial-gradient(40% 45% at 75% 12%, rgb(242 128 82 / 0.78), transparent 70%),
+		radial-gradient(35% 45% at 100% 35%, rgb(209 69 110 / 0.85), transparent 70%),
+		radial-gradient(30% 30% at 95% 82%, rgb(237 115 51 / 0.75), transparent 70%),
+		radial-gradient(30% 30% at 70% 100%, rgb(153 38 115 / 0.8), transparent 70%),
+		linear-gradient(160deg, #8c3321, #702429 50%, #290f17);
+}
+
+@utility gradient-ocean {
+	background-image: linear-gradient(180deg, #10274a, #185187 38%, #165584 66%, #091a3a);
+}
+
+@utility gradient-lagoon {
+	background-image: linear-gradient(180deg, #0e3135, #166253 38%, #185858 66%, #0a222d);
+}
+
+/* A ring in the Sunset colours, e.g. around the photo. */
+@utility ring-sunset {
+	background-image: conic-gradient(
+		from 200deg,
+		#4a46c4,
+		#7a3496,
+		#aa3054,
+		#d65c3a,
+		#f0a070,
+		#7a3496,
+		#4a46c4
+	);
+}
+
+/* Long-form text (posts, about pages) in the site's colours, with Fraunces headings. */
+.prose {
+	--tw-prose-body: var(--ink);
+	--tw-prose-headings: var(--ink);
+	--tw-prose-lead: var(--muted);
+	--tw-prose-links: var(--accent);
+	--tw-prose-bold: var(--ink);
+	--tw-prose-counters: var(--muted);
+	--tw-prose-bullets: var(--muted);
+	--tw-prose-hr: var(--line);
+	--tw-prose-quotes: var(--ink);
+	--tw-prose-quote-borders: var(--accent);
+	--tw-prose-captions: var(--muted);
+	--tw-prose-kbd: var(--ink);
+	--tw-prose-code: var(--ink);
+	--tw-prose-pre-code: #efe9f5;
+	--tw-prose-pre-bg: #231d33;
+	--tw-prose-th-borders: var(--line);
+	--tw-prose-td-borders: var(--line);
+}
+
+.prose :where(h1, h2, h3, h4):not(:where([class~='not-prose'] *)) {
+	font-family: var(--font-display);
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+.prose :where(a):not(:where([class~='not-prose'] *)) {
+	font-weight: 500;
+	text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.prose :where(a:hover):not(:where([class~='not-prose'] *)) {
+	text-decoration-color: currentColor;
+}
