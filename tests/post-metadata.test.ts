@@ -35,3 +35,16 @@ test('unknown projects and tags are rejected', () => {
 		/Tags in a.md must be an array containing only "dev", "life", "project"/
 	);
 });
+
+test('description and image set the link preview', () => {
+	let metadata = readPostMetadata(
+		{ ...base, tags: ['dev'], description: 'Hi', image: '/a.jpg', imageAlt: 'An image' },
+		'a.md'
+	);
+	assert.equal(metadata.description, 'Hi');
+	assert.deepEqual(metadata.image, { alt: 'An image', path: '/a.jpg' });
+});
+
+test('an image needs alt text', () => {
+	assert.throws(() => readPostMetadata({ ...base, tags: ['dev'], image: '/a.jpg' }, 'a.md'));
+});

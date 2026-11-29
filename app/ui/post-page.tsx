@@ -1,7 +1,6 @@
 import type { Handle } from 'remix/ui';
 
 import type { PostData } from '../data/posts.ts';
-import { getProject } from '../data/projects.ts';
 import { routes } from '../routes.ts';
 import { Date } from './date.tsx';
 import { Document } from './document.tsx';
@@ -11,12 +10,12 @@ import { SiteLayout } from './site-layout.tsx';
 export function PostPage(handle: Handle<{ postData: PostData }>) {
 	return () => {
 		let { postData } = handle.props;
-		let project = postData.project ? getProject(postData.project) : undefined;
 
 		return (
 			<Document
-				description="A blog post by Will Honey"
+				description={postData.description ?? 'A blog post by Will Honey'}
 				path={routes.posts.show.href({ id: postData.id })}
+				socialImage={postData.socialImage}
 				socialType="article"
 				title={postData.title}
 			>
@@ -37,14 +36,6 @@ export function PostPage(handle: Handle<{ postData: PostData }>) {
 							</span>
 							<PostTags tags={postData.tags} />
 						</div>
-						{project ? (
-							<p className="mt-3 mb-0 text-sm text-muted">
-								Part of{' '}
-								<a href={`${routes.projects.href()}#${project.id}`}>
-									{project.name}
-								</a>
-							</p>
-						) : null}
 						<div className="prose mt-8 max-w-none" innerHTML={postData.html} />
 					</article>
 				</SiteLayout>

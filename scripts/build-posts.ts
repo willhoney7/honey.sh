@@ -6,10 +6,12 @@ import { format, resolveConfig } from 'prettier';
 import { remark } from 'remark';
 import remarkHtml from 'remark-html';
 
+import { readImageSize } from './image-size.ts';
 import { readPostMetadata } from './post-metadata.ts';
 
 const rootDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const postsDirectory = path.join(rootDirectory, 'posts');
+const publicDirectory = path.join(rootDirectory, 'public');
 const outputPath = path.join(rootDirectory, 'app/data/posts.generated.ts');
 
 let fileNames = (await fs.readdir(postsDirectory)).filter((fileName) => fileName.endsWith('.md'));
@@ -23,11 +25,22 @@ let posts = (
 			// Skip empty drafts so they don't break the build.
 			if (!source.trim()) return null;
 			let { content, data } = matter(source);
-			let { date, project, tags, title } = readPostMetadata(data, filePath);
+			let { date, description, image, project, tags, title } = readPostMetadata(
+				data,
+				filePath
+			);
+			let socialImage = null;
+			if (image) {
+				let imagePath = path.join(publicDirectory, image.path);
+				let bytes = await fs.readFile(imagePath).catch(() => {
+					throw new Error(`Image ${image.path} in ${filePath} isn't in public/`);
+				});
+				socialImage = { ...image, ...readImageSize(bytes, imagePath) };
+			}
 			// Posts are authored by me, so raw HTML (carousels, video) is allowed.
 			let html = String(await remark().use(remarkHtml, { sanitize: false }).process(content));
 
-			return { id, date, tags, title, project, html };
+			return { id, date, tags, title, project, description, socialImage, html };
 		})
 	)
 ).filter((post) => post !== null);

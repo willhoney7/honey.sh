@@ -13,7 +13,11 @@ export type PostSummary = {
 };
 
 export type PostData = PostSummary & {
+	/** Summary for search results and link previews. */
+	description?: string;
 	html: string;
+	/** Link-preview image, with its size read at build time. */
+	socialImage?: { alt: string; height: number; path: string; width: number };
 };
 
 export type PostsPage = {
@@ -43,8 +47,13 @@ export function getPostData(id: string): PostData | undefined {
 	let post = posts.find((post) => post.id === id);
 	if (!post) return undefined;
 
-	let { project, ...rest } = post;
-	return { ...rest, project: project ?? undefined };
+	let { description, project, socialImage, ...rest } = post;
+	return {
+		...rest,
+		description: description ?? undefined,
+		project: project ?? undefined,
+		socialImage: socialImage ?? undefined,
+	};
 }
 
 /** Posts for a project card, newest first: posts whose frontmatter has `project: <id>`. */

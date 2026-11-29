@@ -47,6 +47,9 @@ export function Document(handle: Handle<DocumentProps>) {
 		let assets = mergeAssets(clientAssets, serverAssets);
 		let canonicalUrl = new URL(path, siteUrl).href;
 		let socialImageUrl = new URL(socialImage.path, siteUrl).href;
+		// Wide images get the large preview card; square ones (like the default) stay small.
+		let card =
+			socialImage.width / socialImage.height >= 1.5 ? 'summary_large_image' : twitterCard;
 
 		return (
 			<html lang="en">
@@ -65,7 +68,7 @@ export function Document(handle: Handle<DocumentProps>) {
 					<meta property="og:image:width" content={String(socialImage.width)} />
 					<meta property="og:image:height" content={String(socialImage.height)} />
 					<meta property="og:image:alt" content={socialImage.alt} />
-					<meta name="twitter:card" content={twitterCard} />
+					<meta name="twitter:card" content={card} />
 					<meta name="twitter:title" content={title} />
 					<meta name="twitter:description" content={description} />
 					<meta name="twitter:image" content={socialImageUrl} />
